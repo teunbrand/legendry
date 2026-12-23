@@ -178,6 +178,7 @@ key_log <- function(
   force(prescale_base)
   force(negative_small)
   force(expanded)
+  force(labeller)
   dots <- extra_args(...)
   call <- call %||% current_call()
   function(scale, aesthetic = NULL) {
@@ -185,7 +186,8 @@ key_log <- function(
       scale = scale, aesthetic = aesthetic,
       prescale_base = prescale_base,
       negative_small = negative_small,
-      expanded = expanded, extra_args = dots, call = call
+      expanded = expanded, labeller = labeller,
+      extra_args = dots, call = call
     )
   }
 }
