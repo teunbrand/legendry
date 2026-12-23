@@ -82,6 +82,21 @@ test_that("key_log works as intended", {
   expect_s3_class(test, "key_standard")
   expect_snapshot(test)
   expect_identical(test$.colour, rep("pink", nrow(test)))
+
+  lab_fun <- key_log(labeller = function(x) paste0("L", x))
+  test_lab <- lab_fun(template)
+  expect_identical(
+    test_lab$.label[test_lab$.type == "major"],
+    c("L0.1", "L1", "L10")
+  )
+  expect_true(all(is.na(test_lab$.label[test_lab$.type != "major"])))
+
+  neg_template <- scale_x_continuous(limits = c(-1.0, 10.0), transform = "asinh")
+  test_neg <- key_log(labeller = function(x) paste0("N", x))(neg_template)
+  expect_identical(
+    test_neg$.label[test_neg$.type == "major"],
+    paste0("N", c(0.1, 1.0, 10.0, -0.1, -1.0, 0.0))
+  )
 })
 
 test_that("validate_key_types throws appropriate warning", {
